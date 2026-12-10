@@ -127,23 +127,3 @@ description: phi is a minimal terminal coding agent harness in Go — sub-agents
     </div>
   </div>
 </section>
-
-<section class="section">
-  <div class="container">
-    <p class="eyebrow">Terminal first</p>
-    <h2 class="section-title">A TUI, not a web app.</h2>
-
-    <div class="shot">
-      <div class="shot-bar">
-        <span class="term-dot" aria-hidden="true"></span><span class="term-dot" aria-hidden="true"></span><span class="term-dot" aria-hidden="true"></span>
-        <span class="term-title">phi — zsh</span>
-      </div>
-      <img class="shot-img" src="/assets/img/phi.png" alt="phi welcome screen in the terminal" width="1063" height="675">
-    </div>
-
-    <div class="hero-cta" style="margin-top:2.8rem">
-      <a class="btn btn-primary" href="/docs/getting-started/">Read the docs</a>
-      <a class="btn btn-ghost" href="https://github.com/pulseaiclub/phi/blob/main/README.md" rel="noopener">README on GitHub</a>
-    </div>
-  </div>
-</section>
