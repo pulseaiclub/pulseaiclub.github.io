@@ -3,6 +3,8 @@ layout: post
 title: 如何设计一个方便程序员理解代码的 Coding Agent
 description: 如何通过 /code、/diff 和架构图查看功能，让程序员在终端中高效阅读代码、审阅改动并理解系统结构。
 author: PulseAI Club
+lang: zh
+ref: read-code-phi
 ---
 
 设计一个 Coding Agent，关键不只在于它能生成多少代码，还在于人能否低成本地重新阅读、检查并理解这些代码。进一步说，人还需要审阅架构设计和接口 API，判断是否引入了不该引入的东西。

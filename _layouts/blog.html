@@ -11,9 +11,11 @@ layout: default
 
   {{ content }}
 
-  {%- if site.posts.size > 0 -%}
+  {%- comment -%} One entry per article: translations (`lang: en`) stay hidden and are reached from the post itself. {%- endcomment -%}
+  {%- assign listed_posts = site.posts | where_exp: "p", "p.lang != 'en'" -%}
+  {%- if listed_posts.size > 0 -%}
     <ul class="blog-list">
-      {%- for post in site.posts -%}
+      {%- for post in listed_posts -%}
         <li>
           <a class="blog-card" href="{{ post.url | relative_url }}">
             <time class="blog-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %-d, %Y' }}</time>

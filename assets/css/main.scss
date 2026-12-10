@@ -1263,6 +1263,50 @@ img { max-width: 100%; height: auto; }
 
 .blog-sep { margin: 0 .4rem; }
 
+// Date/author row with the language switch pushed to the trailing edge.
+.blog-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  margin-bottom: .9rem;
+
+  .blog-meta { margin: 0; }
+}
+
+// Two-state pill (中文 / EN) linking a post to its translation.
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: .1rem;
+  padding: .12rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+
+  .lang-opt {
+    display: inline-block;
+    padding: .16rem .58rem;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    line-height: 1.5;
+    letter-spacing: .04em;
+    color: var(--text-3);
+    text-decoration: none;
+    transition: color .15s ease, background-color .15s ease;
+
+    &:hover { color: var(--text); }
+
+    &.is-current {
+      background: var(--bg);
+      color: var(--text);
+      box-shadow: var(--shadow-card);
+    }
+  }
+}
+
 .blog-list {
   list-style: none;
   margin: 0;

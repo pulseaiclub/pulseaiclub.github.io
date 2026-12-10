@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+{%- assign html_lang = 'en' -%}
+{%- if page.lang == 'zh' -%}{%- assign html_lang = 'zh-Hans' -%}{%- endif -%}
+<html lang="{{ html_lang }}" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,6 +22,14 @@
   <title>{{ page_title }}</title>
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {%- if page.ref -%}
+    {%- assign head_siblings = site.posts | where: "ref", page.ref -%}
+    {%- for sibling in head_siblings -%}
+      {%- if sibling.lang != page.lang -%}
+  <link rel="alternate" hreflang="{{ sibling.lang }}" href="{{ sibling.url | absolute_url }}">
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ page_title }}">

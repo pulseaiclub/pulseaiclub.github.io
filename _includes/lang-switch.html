@@ -1,0 +1,25 @@
+{%- comment -%}
+  Language switch for translated posts.
+  A post opts in with `ref: <shared-id>` and `lang: <code>`; any other post with
+  the same `ref` becomes the alternate version. Renders nothing without a pair.
+{%- endcomment -%}
+{%- if page.ref -%}
+  {%- assign lang_siblings = site.posts | where: "ref", page.ref -%}
+  {%- assign lang_alt = nil -%}
+  {%- for sibling in lang_siblings -%}
+    {%- if sibling.lang != page.lang -%}
+      {%- assign lang_alt = sibling -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if lang_alt -%}
+<nav class="lang-switch" aria-label="Language">
+  {%- if page.lang == 'zh' -%}
+  <span class="lang-opt is-current" lang="zh-Hans" aria-current="true">中文</span>
+  <a class="lang-opt" href="{{ lang_alt.url | relative_url }}" hreflang="en" lang="en">EN</a>
+  {%- else -%}
+  <a class="lang-opt" href="{{ lang_alt.url | relative_url }}" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+  <span class="lang-opt is-current" lang="en" aria-current="true">EN</span>
+  {%- endif -%}
+</nav>
+  {%- endif -%}
+{%- endif -%}
