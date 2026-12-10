@@ -1,25 +1,23 @@
 ---
 layout: post
-title: 如何设计一个方便程序员理解代码的 Coding Agent
-description: 如何通过 /code、/diff 和架构图查看功能，让程序员在终端中高效阅读代码、审阅改动并理解系统结构。
+title: Designing a Coding Agent That Makes Code Easy to Read
+description: How /code, /diff, and a Mermaid diagram viewer let programmers read code, review changes, and understand system structure — right in the terminal.
 author: PulseAI Club
-lang: zh
-ref: read-code-phi
 ---
 
-设计一个 Coding Agent，关键不只在于它能生成多少代码，还在于人能否低成本地重新阅读、检查并理解这些代码。进一步说，人还需要审阅架构设计和接口 API，判断是否引入了不该引入的东西。
+When you design a Coding Agent, the key question is not how much code it can generate. The question is whether a person can re-read, inspect, and understand that code at low cost. Beyond that, people also need to review the architecture and the API design, and judge whether something that should not have been introduced has been introduced.
 
-过去，我们通常会在 IDE 左侧打开项目文件，在右侧放一个 Chat 面板，让代码和对话处在同一界面中，查看、定位和修改都更自然。但现在，大家更倾向于在 CLI 里与 Agent 对话：Agent 可以持续执行命令、修改文件、运行测试；可当我们想重新检查代码时，却只能重新打开编辑器，或依赖 `cat`、`less`、`git diff` 这些零散的命令。
+In the past, we usually opened the project files on the left side of the IDE and kept a chat panel on the right, so that code and conversation sat in one interface. Viewing, locating, and editing all felt natural. But today more people prefer to talk to the agent in the CLI: the agent keeps running commands, editing files, and running tests. Yet when we want to re-check the code, we can only reopen the editor or fall back on scattered commands such as `cat`, `less`, and `git diff`.
 
-这使“让 Agent 写代码”与“人理解代码”之间产生了距离。正是基于这一痛点，我们在编码 Agent 中支持了两个命令：`/code` 和 `/diff`，并围绕它们设计了一套阅读代码的循环。
+This puts a distance between "letting the agent write code" and "a human understanding the code". That pain point is exactly why we support two commands in our coding agent — `/code` and `/diff` — and built a code-reading loop around them.
 
-## `/code`：阅读代码
+## `/code`: reading code
 
-`/code` 会打开一个全屏代码查看器。
+`/code` opens a full-screen code viewer.
 
-它支持语法高亮、光标移动、文件内搜索、跳转到指定行，也支持直接选择代码片段。
+It supports syntax highlighting, cursor movement, in-file search, jumping to a given line, and directly selecting a fragment of code.
 
-例如：
+For example:
 
 ```text
 /code internal/tui/editor.go
@@ -28,25 +26,25 @@ ref: read-code-phi
 
 ![phi code](/assets/img/phi-code.png)
 
-打开文件后，可用 `j`、`k` 移动光标，也可用 `/` 搜索代码。需要把某段代码交给 Agent 时，按 `v` 选择对应行，再按 `a`，选中内容就会以引用形式插入聊天输入框：
+After a file is open, use `j` and `k` to move the cursor, and `/` to search the code. When you want to hand a piece of code to the agent, press `v` to select the lines and then `a`; the selection is inserted into the chat input as a quote:
 
 ![phi code ref](/assets/img/ref.png)
 
-这样，Agent 无需猜测你指的是哪段代码，你也无需手动复制粘贴大段内容。这看似是个小功能，却改变了代码审阅的成本结构。
+This way the agent does not have to guess which piece of code you mean, and you do not have to copy and paste long blocks by hand. It looks like a small feature, but it changes the cost structure of code review.
 
-Agent 写完代码后，人可以直接在当前终端里定位实现、阅读上下文、选择具体代码，再把问题交回给 Agent。代码阅读不再需要离开当前工作流。
+After the agent writes code, you can locate the implementation in the current terminal, read the context, select the exact code, and hand the question back to the agent. Reading code no longer means leaving the current workflow.
 
-## `/diff`：看清楚 Agent 改了什么
+## `/diff`: seeing exactly what the agent changed
 
-`/code` 解决的是“当前代码是什么样”，`/diff` 解决的则是另一个更重要的问题：
+`/code` answers "what does the code look like now". `/diff` answers another, more important question:
 
-Agent 到底改了什么？
+What did the agent actually change?
 
 ```text
 /diff
 ```
 
-它会打开全屏 Git diff 审阅面板，可查看工作区改动，也可查看暂存区和指定提交的变化：
+It opens a full-screen Git diff review panel, where you can view working-tree changes, the staging area, and a specific commit:
 
 ```text
 /diff staged
@@ -56,21 +54,21 @@ Agent 到底改了什么？
 
 ![phi diff](/assets/img/phi-diff.png)
 
-在 diff 面板中，可在普通视图和左右对照视图之间切换，也可为具体代码行添加批注；完成后，可将批注直接交给 Agent，让它据此继续修改。
+In the diff panel you can switch between the plain view and the side-by-side view, and add annotations to specific lines. When you are done, you can hand the annotations straight to the agent and let it continue from them.
 
-这比在聊天记录里回忆“刚才改了哪个文件”可靠得多。
+This is far more reliable than trying to recall "which file was it that changed just now?" from the chat history.
 
-尤其当一次 Agent 任务修改了很多文件时，diff 是最直接的事实来源：它不描述 Agent 认为自己做了什么，而是展示实际发生的变化。
+Especially when a single agent task touches many files, the diff is the most direct source of truth: it does not describe what the agent believes it did, it shows what actually changed.
 
-代码审阅也因此不再是任务之外的额外工作，而是 Agent 工作流的一部分。
+Code review therefore stops being extra work outside the task and becomes part of the agent workflow.
 
-## `/code` 现在也能直接打开架构图
+## `/code` can now open architecture diagrams directly
 
-除了阅读具体代码和检查改动，理解代码库还需要看清模块关系。
+Besides reading concrete code and checking changes, understanding a codebase also means seeing how the modules relate.
 
-这次更新中，我给 `/code` 增加了架构图查看能力。
+In this update I gave `/code` the ability to view architecture diagrams.
 
-如果项目中包含 Mermaid 文件，例如：
+If a project contains Mermaid files, for example:
 
 ```text
 architecture.mmd
@@ -78,42 +76,42 @@ flow.mermaid
 workflow.flow
 ```
 
-可直接使用：
+you can open one directly with:
 
 ```text
 /code architecture.mmd
 ```
 
-phi 会根据文件扩展名自动使用架构图查看器打开它，而不是把 Mermaid 源码当作普通文本打开。
+phi picks the diagram viewer based on the file extension, instead of opening the Mermaid source as plain text.
 
 ![phi mmd](/assets/img/phi-mmd.png)
 
-架构图会渲染为适合终端显示的 Unicode 图形，并随终端大小自适应。也就是说，无需离开终端、打开浏览器或额外启动图形化编辑器，就能直接查看项目结构和模块关系。
+Diagrams are rendered as Unicode graphics that fit a terminal, and they adapt to the terminal size. In other words, you can inspect project structure and module relationships without leaving the terminal, opening a browser, or starting a graphical editor.
 
-目前支持的 Mermaid 图表类型包括流程图、时序图、类图、ER 图、状态图、思维导图、Git 图以及架构图等。
+The supported Mermaid diagram types currently include flowcharts, sequence diagrams, class diagrams, ER diagrams, state diagrams, mind maps, Git graphs, and architecture diagrams.
 
-## 设计一个阅读代码的循环
+## Designing a code-reading loop
 
-基于上面这三个功能，可以快速构建一个理解代码、审阅代码的循环：
+With those three features, you can build a loop for understanding and reviewing code quickly:
 
-1. 当 Agent 改完代码后，可以让它生成一张 Mermaid 时序图或架构图；
-2. 对照时序图或架构图，使用 `/code` 或 `/diff` 查看对应改动；
-3. 遇到不理解的改动时，用 `V/I` 插入 review comment，然后 add；
-4. 让 Agent 解释代码，然后继续执行。
+1. After the agent finishes a change, ask it to draw a Mermaid sequence diagram or architecture diagram.
+2. Use that diagram as the map, and open the matching changes with `/code` or `/diff`.
+3. When a change is unclear, insert a review comment with `V/I`, then add it.
+4. Ask the agent to explain the code, then let it continue.
 
-## 终端不只是运行命令的地方
+## The terminal is more than a place to run commands
 
-CLI Coding Agent 的优势是效率高、可组合、易自动化。但如果终端只能执行命令，不能帮助我们重新理解代码，它就仍缺少一项重要能力。
+CLI coding agents are fast, composable, and easy to automate. But if the terminal can only run commands and cannot help us understand code again, it is still missing something important.
 
-Agent 可以负责生成代码、修改文件、执行测试和整理结果；但最终判断代码是否合理的人，仍需能快速阅读代码、检查改动并理解系统结构。
+The agent can generate code, edit files, run tests, and summarize results; but the person who ultimately judges whether the code is sound still needs a fast way to read the code, check the changes, and understand the structure of the system.
 
-因此，我更希望 phi 中的终端是一个完整的工作空间：
+So I would rather the terminal in phi be a complete workspace:
 
-- 用 `/code` 阅读实现；
-- 用 `/diff` 检查修改；
-- 用架构图理解模块关系；
-- 选择具体代码片段，再交给 Agent 继续讨论。
+- use `/code` to read the implementation;
+- use `/diff` to check the changes;
+- use architecture diagrams to understand how modules relate;
+- select the exact piece of code and hand it back to the agent for further discussion.
 
-AI 让代码生成变快了，但代码阅读不能因此消失。
+AI made code generation faster, but code reading should not disappear because of it.
 
-相反，当 Agent 写得越来越多，我们更需要一种低成本、直接且符合程序员习惯的方式，把代码重新看一遍。
+On the contrary: the more the agent writes, the more we need a low-cost, direct way — one that fits how programmers actually work — to read the code again.
