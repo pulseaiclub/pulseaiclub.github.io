@@ -949,6 +949,20 @@ img { max-width: 100%; height: auto; }
     color: var(--text);
 
     &:hover { border-color: var(--border-strong); background: var(--surface); }
+
+    .gh-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      padding-left: .6rem;
+      margin-left: .1rem;
+      border-left: 1px solid var(--border);
+      color: var(--text-2);
+      font-size: .85rem;
+      font-variant-numeric: tabular-nums;
+
+      svg { color: var(--accent); }
+    }
   }
 }
 
