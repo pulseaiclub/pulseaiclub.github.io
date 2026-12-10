@@ -1,7 +1,7 @@
 ---
 layout: home
 title: phi
-description: phi is a minimal terminal coding agent harness in Go — sub-agents, anchored edits, a permission gate, and MCP without context death.
+description: phi is a minimal terminal coding agent harness in Go — sub-agents, anchored edits, PXB extensions, and MCP without context death.
 ---
 
 <section class="hero">
@@ -11,7 +11,7 @@ description: phi is a minimal terminal coding agent harness in Go — sub-agents
 
       <h1 class="hero-title">A minimal <span class="hero-accent">terminal</span> coding agent harness.</h1>
       <p class="hero-sub">
-        Sub-agents, anchored edits, a permission gate, and MCP without context death —
+        Sub-agents, anchored edits, PXB extensions, and MCP without context death —
         in a ~15&nbsp;MB binary that stays out of your way.
       </p>
 
@@ -81,9 +81,9 @@ description: phi is a minimal terminal coding agent harness in Go — sub-agents
       </div>
 
       <div class="feature-card">
-        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7 2.7v5.2c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V5.5l7-2.7z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></svg></span>
-        <h3>Permission gate</h3>
-        <p>Gate or Ask before destructive tools fire. Safety is not optional when an agent can touch your tree.</p>
+        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v4M15 3v4"/><path d="M7 7h10v3.5a5 5 0 0 1-10 0V7z"/><path d="M12 15.5V21"/></svg></span>
+        <h3>PXB extensions</h3>
+        <p>Drop in a native binary that speaks the PXB wire protocol to add tools, models, slash commands, and lifecycle event handlers — Go, Rust, or TypeScript SDKs.</p>
       </div>
       <div class="feature-card">
         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg></span>
@@ -105,8 +105,8 @@ description: phi is a minimal terminal coding agent harness in Go — sub-agents
 
       <div class="feature-card">
         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v2a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 8V6A1.5 1.5 0 0 1 5 4.5z"/><path d="M5 14.5h14a1.5 1.5 0 0 1 1.5 1.5v2a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18v-2a1.5 1.5 0 0 1 1.5-1.5z"/></svg></span>
-        <h3>Skills &amp; extensions</h3>
-        <p>Package reusable procedures as <code>SKILL.md</code>; extend phi with native binaries — tools, commands, and event handlers via the PXB protocol.</p>
+        <h3>Skills</h3>
+        <p>Package reusable procedures as <code>SKILL.md</code>; the model loads one only when the task calls for it.</p>
       </div>
     </div>
   </div>
