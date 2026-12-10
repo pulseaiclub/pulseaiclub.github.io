@@ -1,7 +1,7 @@
 ---
 layout: post
 title: 如何设计一个方便程序员理解代码的 Coding Agent
-description: Welcome to the PulseAI Club blog — a place for notes, demos, and release stories.
+description: 如何通过 /code、/diff 和架构图查看功能，让程序员在终端中高效阅读代码、审阅改动并理解系统结构。
 author: PulseAI Club
 ---
 
