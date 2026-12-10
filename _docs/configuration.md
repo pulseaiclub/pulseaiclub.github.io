@@ -10,8 +10,6 @@ it for one-off runs. `phi config` opens a full-screen terminal editor for the
 same file — nothing is written until you save, and the previous file is kept
 as `config.yaml.bak`.
 
-![phi config editor](/assets/img/config.png)
-
 ```
 phi config keys
   ↑↓ ←→      move / cycle a value        a   add a model
