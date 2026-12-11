@@ -6,9 +6,9 @@ order: 1
 ---
 
 phi is a minimal terminal coding agent harness in Go. It gives
-the model a small set of tools (`read`, `write`, `edit`, `bash`, …) behind a
-permission gate, keeps sub-agent work out of the parent context, and never lets
-MCP schemas pollute the prompt.
+the model a small set of tools (`read`, `write`, `edit`, `bash`, …), keeps
+sub-agent work out of the parent context, and never lets MCP schemas pollute the
+prompt.
 
 ## Install
 

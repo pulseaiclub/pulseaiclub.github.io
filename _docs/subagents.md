@@ -26,11 +26,6 @@ Sub-agents use a **role** that scopes their tools:
 | `review` | same as explore | Diffs / checks; report only |
 | `worker` | full tools except nesting; bash except hard denies | Scoped, self-contained edits |
 
-Sub-agents run their own permission gate with bash defaulting to allow (the hard
-deny list still applies, including piping into `sh` / `bash`), so `explore` /
-`review` / `worker` can run non-allowlisted shell (`make`, pipelines, tests)
-without an Ask → Deny fold.
-
 Default stays `explore` (no edits). Prefer `worker` when the task is to
 implement a scoped change in an isolated context.
 

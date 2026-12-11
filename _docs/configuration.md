@@ -49,20 +49,6 @@ agents:
     explore: cheap-model
     review: strong-model
     worker: coding-model
-
-permissions:
-  mode: interactive       # interactive | readonly | autopilot | headless-strict | allow-all
-  bash:
-    default: ask          # ask | allow | deny
-    allow:
-      - "go test ./..."
-    deny:
-      - "rm -rf *"
-  rules:                  # extra rules; deny > ask > allow, always
-    - kind: read
-      resource: url
-      decision: ask
-      reason: external lookup needs approval
 ```
 
 Other per-model keys: `max_tokens` (output limit, used as the compaction

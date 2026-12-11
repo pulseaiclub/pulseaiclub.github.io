@@ -25,8 +25,8 @@ and per-language syntax highlighting. Structural markers (`#`, backticks,
 - `?` — shortcut help picker (lists `/`, `!`, `@`, and key bindings; `Esc` closes)
 - `!command` — run a shell command locally and stream its output into the
   transcript (see [Commands](#commands))
-- `Ctrl+K` — command palette: settings → model / theme / permissions / agents
-  (incl. per-role models), extensions
+- `Ctrl+K` — command palette: settings → model / theme / agents (incl.
+  per-role models), extensions
 
 ## Keyboard shortcuts
 
@@ -104,9 +104,8 @@ picker. The viewer has syntax highlighting, a CJK-aware caret (`j`/`k`,
 `h`/`l`, `gg`/`G`), in-file search (`/`, then `n`/`N`), and `:line` to jump
 to a line. Press `v` for lines or `p` for the paragraph under the caret, then
 `a` to hand the selection to the chat input as a `path:12-18` reference the
-model reads. The pane reads files itself and answers to the same deny list as
-the tool gate, so sensitive paths (`~/.ssh`, `.env`, …), binaries and files
-over 8 MiB are refused with a toast.
+model reads. The pane reads files itself and refuses sensitive paths
+(`~/.ssh`, `.env`, …), binaries, and files over 8 MiB with a toast.
 
 ## Branch switching
 

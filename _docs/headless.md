@@ -1,6 +1,6 @@
 ---
 title: Headless mode
-description: Run one agent loop without a TUI — flags, exit codes, and permission behavior for phi run.
+description: Run one agent loop without a TUI — flags and exit codes for phi run.
 group: Using phi
 order: 5
 ---
@@ -18,7 +18,6 @@ machine-readable events go to stdout, one JSON object per line.
 | -------------------- | ---------------------------------------------- |
 | `-p, --prompt STRING` | Prompt to run (required) |
 | `--jsonl` | Emit JSONL events to stdout |
-| `--yolo` | Skip all permission checks for this run (benchmarks / CI only) |
 | `--timeout DURATION` | Limit the agent run wall-clock time (e.g. `10m`; disabled by default) |
 | `--session ID` | Resume a persisted session by id or unique prefix |
 | `--continue-last` | Resume the newest persisted session for this directory |
@@ -35,12 +34,3 @@ still append when configured; the flag only scopes the built-in toolset.
 | `0` | Success |
 | `1` | Runtime / LLM error (any loop error) |
 | `3` | Config / usage error |
-
-## Permissions
-
-In headless mode, permission `ask` decisions are denied (there is no approval
-UI): unless `permissions.mode` is set, `phi run` uses `headless-strict`. This
-is not `readonly` — anything the policy already allows still runs, including
-writes inside the workspace and allowlisted bash. For benchmarks that need
-arbitrary shell (`pytest`, `npm test`, …), pass `--yolo` to skip the
-permission gate for that run only.
