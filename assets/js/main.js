@@ -154,6 +154,14 @@
     bar.appendChild(btn);
   });
 
+  // ------------------------------------------------------------- 404 path
+  // Show the path that missed inside the mock terminal. Text only, never
+  // innerHTML — this string is attacker-controlled.
+  var errPath = document.querySelector('[data-error-path]');
+  if (errPath) {
+    errPath.textContent = decodeURIComponent(location.pathname);
+  }
+
   // -------------------------------------------------------- TOC + scrollspy
   function headingLabel(h) {
     var clone = h.cloneNode(true);

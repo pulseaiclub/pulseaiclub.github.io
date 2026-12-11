@@ -10,11 +10,21 @@ sitemap: false
   <div class="container">
     <div class="hero-inner">
       <p class="eyebrow">Error 404</p>
-      <h1 class="hero-title">This page is not <span class="hero-accent">here</span>.</h1>
+      <h1 class="error-title">No such page.</h1>
       <p class="hero-sub">
         The link is broken, the page moved, or it never existed.
-        Try one of these instead:
       </p>
+
+      <div class="term error-term">
+        <div class="term-bar">
+          <span class="term-dot" aria-hidden="true"></span><span class="term-dot" aria-hidden="true"></span><span class="term-dot" aria-hidden="true"></span>
+          <span class="term-title">phi</span>
+        </div>
+        <div class="term-body">
+          <div class="line"><span class="prompt">$</span><span class="cmd">phi open <span data-error-path></span></span></div>
+          <div class="line"><span class="error-out">phi: no such file or directory</span></div>
+        </div>
+      </div>
 
       <div class="hero-cta">
         <a class="btn btn-primary" href="/docs/getting-started/">
@@ -27,22 +37,10 @@ sitemap: false
       </div>
 
       <nav class="error-links" aria-label="Popular pages">
-        <a class="error-card" href="/docs/getting-started/">
-          <span class="error-card-title">Getting started</span>
-          <span class="error-card-desc">Install phi, pick a model, run your first loop.</span>
-        </a>
-        <a class="error-card" href="/docs/tui/">
-          <span class="error-card-title">Interactive mode</span>
-          <span class="error-card-desc">The TUI — editor, shortcuts, slash commands, themes.</span>
-        </a>
-        <a class="error-card" href="/blog/">
-          <span class="error-card-title">Blog</span>
-          <span class="error-card-desc">Notes, release stories, and shares from the club.</span>
-        </a>
-        <a class="error-card" href="{{ site.repo }}" rel="noopener">
-          <span class="error-card-title">GitHub</span>
-          <span class="error-card-desc">Source, releases, and issue tracker for phi.</span>
-        </a>
+        <a href="/docs/getting-started/">Getting started</a>
+        <a href="/docs/tui/">Interactive mode</a>
+        <a href="/blog/">Blog</a>
+        <a href="{{ site.repo }}" rel="noopener">GitHub</a>
       </nav>
     </div>
   </div>
