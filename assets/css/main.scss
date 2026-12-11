@@ -1078,22 +1078,36 @@ img { max-width: 100%; height: auto; }
 
 // --- 404 --------------------------------------------------------------------
 
-.error-hero { padding-bottom: 5rem; }
+.error-hero {
+  padding-bottom: 4.5rem;
 
-// Same pixel type as the home hero, one digit duller.
+  .hero-cta { margin-top: 2rem; }
+}
+
 .error-title {
-  margin: 1.5rem 0 0;
-  font-size: unquote('clamp(2.5rem, 6vw, 4rem)');
+  margin: 1.4rem 0 0;
+  font-size: unquote('clamp(2.25rem, 5vw, 3.25rem)');
   font-weight: 600;
   letter-spacing: -.03em;
-  line-height: 1.05;
+  line-height: 1.1;
+}
+
+// `.hero-sub` supplies the type and colour but only sets a *bottom*
+// margin, which glues the lede under the title — reset it here.
+.error-sub {
+  margin: .9rem 0 0;
+  max-width: 27rem;
 }
 
 .error-term {
-  width: unquote('min(100%, 30rem)');
-  margin-top: 2.4rem;
+  width: unquote('min(100%, 25rem)');
+  margin-top: 2.2rem;
   text-align: left;
+  // The float shadow is tuned for the home page's wide terminal; at this
+  // width it just smears. Use the card shadow and tighter padding.
+  box-shadow: var(--shadow-card);
 
+  .term-body { padding: .7rem 1rem .8rem; }
   .error-out { color: var(--text-3); }
 }
 
@@ -1105,7 +1119,7 @@ img { max-width: 100%; height: auto; }
   justify-content: center;
   align-items: center;
   gap: .65rem;
-  margin-top: 1.4rem;
+  margin-top: 1.9rem;
 
   a {
     font-size: .88rem;
