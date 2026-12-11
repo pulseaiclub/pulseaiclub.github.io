@@ -1,0 +1,49 @@
+---
+layout: home
+title: Page not found
+description: That URL does not exist on this site — here are the paths that do.
+permalink: /404.html
+sitemap: false
+---
+
+<section class="hero error-hero">
+  <div class="container">
+    <div class="hero-inner">
+      <p class="eyebrow">Error 404</p>
+      <h1 class="hero-title">This page is not <span class="hero-accent">here</span>.</h1>
+      <p class="hero-sub">
+        The link is broken, the page moved, or it never existed.
+        Try one of these instead:
+      </p>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="/docs/getting-started/">
+          Get started
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="/">
+          Home
+        </a>
+      </div>
+
+      <nav class="error-links" aria-label="Popular pages">
+        <a class="error-card" href="/docs/getting-started/">
+          <span class="error-card-title">Getting started</span>
+          <span class="error-card-desc">Install phi, pick a model, run your first loop.</span>
+        </a>
+        <a class="error-card" href="/docs/tui/">
+          <span class="error-card-title">Interactive mode</span>
+          <span class="error-card-desc">The TUI — editor, shortcuts, slash commands, themes.</span>
+        </a>
+        <a class="error-card" href="/blog/">
+          <span class="error-card-title">Blog</span>
+          <span class="error-card-desc">Notes, release stories, and shares from the club.</span>
+        </a>
+        <a class="error-card" href="{{ site.repo }}" rel="noopener">
+          <span class="error-card-title">GitHub</span>
+          <span class="error-card-desc">Source, releases, and issue tracker for phi.</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+</section>

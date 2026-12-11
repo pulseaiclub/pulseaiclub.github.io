@@ -1076,6 +1076,53 @@ img { max-width: 100%; height: auto; }
   a:hover { color: var(--accent); }
 }
 
+// --- 404 --------------------------------------------------------------------
+
+.error-hero {
+  padding-bottom: 4.5rem;
+
+  .eyebrow { margin: 0 0 .2rem; }
+}
+
+.error-links {
+  display: grid;
+  grid-template-columns: unquote('repeat(auto-fit, minmax(min(100%, 14rem), 1fr))');
+  gap: .85rem;
+  width: unquote('min(100%, 42rem)');
+  margin-top: 2.6rem;
+  text-align: left;
+}
+
+.error-card {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  padding: 1rem 1.1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--bg-subtle);
+  text-decoration: none;
+  transition: border-color .18s ease, transform .18s ease;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    transform: translateY(-2px);
+  }
+
+  .error-card-title {
+    font-family: var(--font-mono);
+    font-size: .82rem;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  .error-card-desc {
+    font-size: .84rem;
+    line-height: 1.55;
+    color: var(--text-2);
+  }
+}
+
 // --- sections ---------------------------------------------------------------
 
 .section {
@@ -1420,6 +1467,8 @@ img { max-width: 100%; height: auto; }
 
   .hero { padding-top: 3.25rem; }
   .hero-logo { height: 64px; }
+
+  .error-hero { padding-bottom: 3.5rem; }
 }
 
 @media (max-width: 32rem) {
@@ -1437,4 +1486,6 @@ img { max-width: 100%; height: auto; }
   }
 
   .blog-date { padding-top: 0; }
+
+  .error-hero { padding-bottom: 3rem; }
 }
