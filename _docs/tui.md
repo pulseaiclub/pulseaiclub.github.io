@@ -75,7 +75,7 @@ with `Esc` without touching an in-flight agent turn.
 `/diff` opens a full-screen git review inside the TUI — read the change, leave
 line notes, then hand them to the agent without leaving the terminal.
 
-![phi diff review](/assets/img/diff.png)
+![phi diff review](/assets/img/diff-new.png)
 
 | Command | What opens |
 | --- | --- |
@@ -98,6 +98,8 @@ drops them and nothing is written to disk.
 
 ## Code viewer
 
+![phi code viewer](/assets/img/code.png)
+
 `/code` opens a searchable file picker; selecting a file opens a full-screen
 source viewer. Explicit `/code <path>[:line]` and `/code @path` skip the
 picker. The viewer has syntax highlighting, a CJK-aware caret (`j`/`k`,
@@ -108,6 +110,8 @@ model reads. The pane reads files itself and refuses sensitive paths
 (`~/.ssh`, `.env`, …), binaries, and files over 8 MiB with a toast.
 
 ## Branch switching
+
+![phi branch picker](/assets/img/branch.png)
 
 `/branch` opens the branch picker for the working directory: branch name plus
 its most recent commit, `●` marks the branch HEAD is on. Enter runs
@@ -123,6 +127,8 @@ unfinished. In the picker, `Ctrl+X` then `Y` deletes a local branch
 (unmerged branches are refused).
 
 ## Skills picker
+
+![phi skills picker](/assets/img/skills.png)
 
 `/skill` opens a filterable list of skills; accepting a row attaches the skill
 to the next turn. Skills live outside the Ctrl+K palette now.
