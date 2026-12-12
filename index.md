@@ -69,26 +69,9 @@ description: phi is a minimal terminal coding agent harness in Go — sub-agents
 
     <div class="feature-grid">
       <div class="feature-card">
-        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="6" cy="7" r="2.2"/><circle cx="17" cy="6" r="2.2"/><circle cx="17" cy="17" r="2.2"/><path d="M8 7.5h4.2a3 3 0 0 1 2.6 1.5M8 16.5h4.2a3 3 0 0 0 2.6-1.5"/></svg></span>
-        <h3>Sub-agents</h3>
-        <p>Spawn isolated jobs and watch the run unfold — without stuffing every turn into the parent context.</p>
-      </div>
-
-      <div class="feature-card">
-        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4l-1 7h4l-1 9"/><path d="M4.5 9.5h15M3.5 14.5h15"/></svg></span>
-        <h3>Anchored sloppy edits</h3>
-        <p>Edit by anchored <code>SM:FIND</code>/<code>SM:PUT</code> patches instead of rewriting whole files; missing or ambiguous anchors fail closed with copy-ready fixes.</p>
-      </div>
-
-      <div class="feature-card">
-        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v4M15 3v4"/><path d="M7 7h10v3.5a5 5 0 0 1-10 0V7z"/><path d="M12 15.5V21"/></svg></span>
-        <h3>PXB extensions</h3>
-        <p>Drop in a native binary that speaks the PXB wire protocol to add tools, models, slash commands, and lifecycle event handlers — Go, Rust, or TypeScript SDKs.</p>
-      </div>
-      <div class="feature-card">
-        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg></span>
-        <h3>In-TUI diff review</h3>
-        <p>Open <code>/diff</code> to review the working tree, staged changes, or the last commit — leave line notes, then send them to the agent.</p>
+        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3.5 12.5L12 17l8.5-4.5"/><path d="M3.5 16.5L12 21l8.5-4.5"/></svg></span>
+        <h3>Any model</h3>
+        <p>OpenAI, Anthropic, or Gemini — no vendor lock-in, switch models at runtime.</p>
       </div>
 
       <div class="feature-card">
@@ -98,21 +81,39 @@ description: phi is a minimal terminal coding agent harness in Go — sub-agents
       </div>
 
       <div class="feature-card">
-        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3.5 12.5L12 17l8.5-4.5"/><path d="M3.5 16.5L12 21l8.5-4.5"/></svg></span>
-        <h3>Any model</h3>
-        <p>OpenAI, Anthropic, or Gemini — no vendor lock-in, switch models at runtime.</p>
-      </div>
-
-      <div class="feature-card">
-        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v13H4z"/><path d="M8 10l-2 2 2 2M12 10l-2 2 2 2M15.5 10l2 2-2 2"/></svg></span>
-        <h3>In-code references</h3>
-        <p>Open <code>/code</code> to browse any source file with syntax highlighting and vim-style motion — select lines or a paragraph, then send them to the agent as a <code>path:12-18</code> reference.</p>
+        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v4M15 3v4"/><path d="M7 7h10v3.5a5 5 0 0 1-10 0V7z"/><path d="M12 15.5V21"/></svg></span>
+        <h3>PXB extensions</h3>
+        <p>Drop in a native binary that speaks the PXB wire protocol to add tools, models, slash commands, and lifecycle event handlers — Go, Rust, or TypeScript SDKs.</p>
       </div>
 
       <div class="feature-card">
         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v2a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 8V6A1.5 1.5 0 0 1 5 4.5z"/><path d="M5 14.5h14a1.5 1.5 0 0 1 1.5 1.5v2a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18v-2a1.5 1.5 0 0 1 1.5-1.5z"/></svg></span>
         <h3>Skills</h3>
         <p>Package reusable procedures as <code>SKILL.md</code>; the model loads one only when the task calls for it.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="6" cy="7" r="2.2"/><circle cx="17" cy="6" r="2.2"/><circle cx="17" cy="17" r="2.2"/><path d="M8 7.5h4.2a3 3 0 0 1 2.6 1.5M8 16.5h4.2a3 3 0 0 0 2.6-1.5"/></svg></span>
+        <h3>Sub-agents</h3>
+        <p>Spawn isolated jobs and watch the run unfold — without stuffing every turn into the parent context.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3.5" width="6" height="4" rx="1"/><path d="M12 7.5V11M12 11H7v3.5M12 11h5v3.5"/><rect x="4" y="14.5" width="6" height="4" rx="1"/><rect x="14" y="14.5" width="6" height="4" rx="1"/></svg></span>
+        <h3>Mermaid code view</h3>
+        <p>Open <code>architecture.mmd</code> in <code>/code</code> — flowcharts, sequence diagrams, and more render as Unicode graphics that fit your terminal.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg></span>
+        <h3>In-TUI diff review</h3>
+        <p>Open <code>/diff</code> to review the working tree, staged changes, or the last commit — leave line notes, then send them to the agent.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v13H4z"/><path d="M8 10l-2 2 2 2M12 10l-2 2 2 2M15.5 10l2 2-2 2"/></svg></span>
+        <h3>In-code references</h3>
+        <p>Open <code>/code</code> to browse any source file with syntax highlighting and vim-style motion — select lines or a paragraph, then send them to the agent as a <code>path:12-18</code> reference.</p>
       </div>
     </div>
   </div>
