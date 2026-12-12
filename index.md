@@ -9,7 +9,7 @@ description: phi is a minimal terminal coding agent harness in Go — sub-agents
     <div class="hero-inner">
       <img class="hero-logo" src="/assets/img/pixel-text-PHI.png" alt="phi" width="440" height="200" style="image-rendering:pixelated; image-rendering:crisp-edges;">
 
-      <h1 class="hero-title">A harness <span class="hero-accent">built for programmers</span>.</h1>
+      <h1 class="hero-title">A harness built for programmers.</h1>
       <p class="hero-sub">
         Sub-agents, anchored edits, PXB extensions, and MCP without context death —
         in a ~15&nbsp;MB binary that stays out of your way.
