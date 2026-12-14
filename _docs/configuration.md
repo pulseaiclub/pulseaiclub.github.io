@@ -105,22 +105,6 @@ The default role is `explore`. Sub-agent model settings can also be changed for
 the current session from the settings palette; those changes do not update
 `config.yaml`.
 
-## Recommended model: DeepSeek Flash
-
-phi + DeepSeek Flash — the best pairing: grounded, low hallucination, cache hit
-rates near 100%.
-
-Measured data — 39 LLM rounds, same session: prompt **16k→40k**, hit rate
-**95–100%** (avg **98.7%**).
-
-| Round | Prompt tokens | Cached tokens | Cache hit |
-| ---: | ---: | ---: | ---: |
-| 1 | 16,176 | 15,872 | **98.1%** |
-| 10 | 20,163 | 20,096 | **99.7%** |
-| 20 | 27,604 | 26,624 | **96.4%** |
-| 30 | 35,245 | 35,072 | **99.5%** |
-| 39 | 39,794 | 39,552 | **99.4%** |
-
 ## Workspace layout
 
 ```
