@@ -20,8 +20,9 @@ and per-language syntax highlighting. Structural markers (`#`, backticks,
 ## Editor
 
 - `@` — fuzzy file mention picker (type `@` and start typing a path)
-- `/` — slash command picker (`/sessions`, `/branch`, `/skill`, `/new`,
-  `/fork`, `/diff`, `/code`)
+- `/` — slash command picker (`/sessions`, `/new`, `/fork`, `/compact`,
+  `/branch`, `/diff`, `/code`, `/skill`, `/shot`), plus any registered by
+  extensions
 - `?` — shortcut help picker (lists `/`, `!`, `@`, and key bindings; `Esc` closes)
 - `!command` — run a shell command locally and stream its output into the
   transcript (see [Commands](#commands))
@@ -49,14 +50,22 @@ Commands typed inside the TUI:
 
 | Command | Description |
 | ------------------ | --------------------------------------------- |
-| `/sessions` | List sessions for this directory |
+| `/sessions` | Browse and resume sessions for this directory |
 | `/new` | Start a fresh empty session |
 | `/fork` | Copy this session at its current point into a new one |
+| `/compact` | Compact the context now instead of waiting for the threshold |
 | `/branch` | Switch the working branch (picker, or `/branch <name>`) |
 | `/diff` | Full-screen git review — see [Diff review](#diff-review) |
 | `/code` | Full-screen source viewer — see [Code viewer](#code-viewer) |
-| `/skill` | Pick a skill to apply to the next message |
+| `/skill` | Attach a skill to the next turn |
+| `/shot` | Insert a saved prompt draft |
 | `!command` | Run a shell command locally, stream output into the transcript; `Esc` cancels it |
+
+Extensions can register additional slash commands; built-in names win on a
+collision.
+
+`/shot` reads named prompt drafts from `~/.phi/shots.md` and, optionally,
+`<project>/.phi/shots.md`; both files are reloaded on every invocation.
 
 `!!command` works like `!command` but also adds the output to the model
 context for the next turn (the transcript row is marked `· ctx`).
@@ -78,6 +87,9 @@ Run these from your shell:
 | `phi sessions` | List persisted sessions for this directory |
 | `phi sessions fork <id>` | Copy a session at its current point, print the new id |
 | `phi sessions remove <id>` | Delete a session (alias `rm`; id prefix ok) |
+| `phi config` | Edit `~/.phi/config.yaml` in a terminal UI — see [Configuration](/docs/configuration/) |
+| `phi mcp …` | Manage MCP servers (`list`, `add`, `remove`, `call`, `doctor`) — see [MCP](/docs/mcp/) |
+| `phi plugin …` | Install, list, update, or remove extensions — see [Extensions](/docs/extensions/) |
 
 ## Diff review
 
