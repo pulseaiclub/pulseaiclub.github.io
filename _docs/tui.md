@@ -1,6 +1,6 @@
 ---
 title: Interactive mode (TUI)
-description: The terminal UI — editor features, keyboard shortcuts, slash commands, and themes.
+description: The terminal UI — editor features, keyboard shortcuts, slash commands, CLI commands, and themes.
 group: Using phi
 order: 3
 ---
@@ -45,6 +45,30 @@ the palette under settings → theme.
 
 ## Commands
 
+Commands typed inside the TUI:
+
+| Command | Description |
+| ------------------ | --------------------------------------------- |
+| `/sessions` | List sessions for this directory |
+| `/new` | Start a fresh empty session |
+| `/fork` | Copy this session at its current point into a new one |
+| `/branch` | Switch the working branch (picker, or `/branch <name>`) |
+| `/diff` | Full-screen git review — see [Diff review](#diff-review) |
+| `/code` | Full-screen source viewer — see [Code viewer](#code-viewer) |
+| `/skill` | Pick a skill to apply to the next message |
+| `!command` | Run a shell command locally, stream output into the transcript; `Esc` cancels it |
+
+`!!command` works like `!command` but also adds the output to the model
+context for the next turn (the transcript row is marked `· ctx`).
+
+In the TUI, `!command` runs locally via `bash -c` — outside the agent loop. It
+doesn't count toward agent busy state, and the running command can be cancelled
+with `Esc` without touching an in-flight agent turn.
+
+## CLI commands
+
+Run these from your shell:
+
 | Command | Description |
 | ------------------ | --------------------------------------------- |
 | `phi` | Start the interactive TUI |
@@ -54,21 +78,6 @@ the palette under settings → theme.
 | `phi sessions` | List persisted sessions for this directory |
 | `phi sessions fork <id>` | Copy a session at its current point, print the new id |
 | `phi sessions remove <id>` | Delete a session (alias `rm`; id prefix ok) |
-| `/sessions` | List sessions for this directory (TUI) |
-| `/new` | Start a fresh empty session (TUI) |
-| `/fork` | Copy this session at its current point into a new one (TUI) |
-| `/branch` | Switch the working branch (picker, or `/branch <name>`) |
-| `/diff` | Full-screen git review — see [Diff review](#diff-review) |
-| `/code` | Full-screen source viewer — see [Code viewer](#code-viewer) |
-| `/skill` | Pick a skill to apply to the next message (TUI) |
-| `!command` | Run a shell command locally, stream output into the transcript; `Esc` cancels it |
-
-`!!command` works like `!command` but also adds the output to the model
-context for the next turn (the transcript row is marked `· ctx`).
-
-In the TUI, `!command` runs locally via `bash -c` — outside the agent loop. It
-doesn't count toward agent busy state, and the running command can be cancelled
-with `Esc` without touching an in-flight agent turn.
 
 ## Diff review
 
