@@ -5,8 +5,11 @@ description: >-
   phi is a minimal terminal coding agent harness in Go — sub-agents, anchored
   edits, PXB extensions, and MCP without context death.
 
-url: "https://pulseaiclub.github.io"
+url: "https://usephiagent.com"
 baseurl: ""
+
+plugins:
+  - jekyll-sitemap
 
 repo: "https://github.com/pulseaiclub/phi"
 pages_repo: "https://github.com/pulseaiclub/pulseaiclub.github.io"

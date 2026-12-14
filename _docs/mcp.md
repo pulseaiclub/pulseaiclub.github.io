@@ -1,6 +1,7 @@
 ---
 title: MCP
-description: Configure as many MCP servers as you want — tool schemas never enter the model context.
+seo_title: Configure MCP Servers in the phi Terminal Coding Agent · phi
+description: Configure MCP servers in phi without loading every tool schema into the model context.
 group: Extending
 order: 10
 ---

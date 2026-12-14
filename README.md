@@ -63,6 +63,7 @@ Posts appear at `/blog/` and individually under `/blog/YYYY/MM/DD/slug/`.
 
 ```sh
 gem install jekyll -v 3.9
+gem install jekyll-sitemap
 jekyll serve            # http://localhost:4000
 ```
 
