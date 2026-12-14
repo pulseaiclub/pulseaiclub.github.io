@@ -25,37 +25,34 @@ placeholder shows that value.
 # ~/.phi/config.yaml
 models:
   - name: gpt-4o
-    api: OpenAI             # OpenAI | OpenAIResponses | Anthropic | Gemini (empty → OpenAI-compatible)
-    api_key: sk-...         # or set PHI_API_KEY
-    base_url: https://api.openai.com/v1   # default; PHI_BASE_URL overrides
-    context_window: 128000  # optional
-    default: true           # the model used at startup; first entry wins if absent
-  - name: claude-sonnet-4-20250514
-    api: Anthropic          # required — no name/URL guessing
-    api_key: sk-ant-...
-    base_url: https://api.anthropic.com
-    context_window: 200000
-  - name: deepseek-flash    # built-in preset: base_url / context / thinking filled in
+    api: OpenAI
     api_key: sk-...
-  - name: gemini-2.5-flash  # built-in preset (api: Gemini)
-    api_key: ...
-    think_level: high       # optional: off | minimal | low | medium | high | …
+    base_url: https://api.openai.com/v1
+    context_window: 128000
+    default: true
 
-skill_path: ~/.phi/skills # where SKILL.md files are loaded from; "~/…" is expanded
-
-agents:
-  enabled: true           # default; set false to disable agent_* sub-agent tools
-  models:                 # optional per-role defaults; omit → inherit parent model
-    explore: cheap-model
-    review: strong-model
-    worker: coding-model
+skill_path: ~/.phi/skills
 ```
 
-Other per-model keys: `max_tokens` (output limit, used as the compaction
-summary cap), `think_enabled` / `think_level`, `preset` (bind an opaque
-gateway route to a built-in preset), and `request_parameters` (per-model
-request overrides). See
-[Supported models](https://github.com/pulseaiclub/phi/blob/main/doc/models.md).
+## Model parameters
+
+| Parameter | Required | Description |
+| --------- | -------- | ----------- |
+| `name` | Yes | Model ID sent to the provider. |
+| `api` | Conditional | `OpenAI`, `OpenAIResponses`, `Anthropic`, or `Gemini`. An empty value uses the OpenAI-compatible Chat Completions API. Set this explicitly for Anthropic and Gemini; phi does not infer the provider from the model name or URL. |
+| `api_key` | Usually | Provider API key. `PHI_API_KEY` can override it for the default model. |
+| `base_url` | No | Provider or gateway URL. Defaults are used for built-in presets; `PHI_BASE_URL` can override it for the default model. |
+| `context_window` | No | Maximum context size in tokens. Built-in presets provide a default. |
+| `default` | No | Uses this model at startup. If omitted, the first model is used. Only one model can be the default. |
+| `max_tokens` | No | Output limit used for compaction summaries. |
+| `think_enabled` | No | Enables provider reasoning payloads when supported. |
+| `think_level` | No | Reasoning level such as `off`, `minimal`, `low`, `medium`, `high`, `xhigh`, or `max`, depending on the model. `PHI_THINK_LEVEL` overrides the default model. |
+| `preset` | No | Binds a custom gateway route to a built-in model preset. |
+| `request_parameters` | No | Provider-specific request fields. Objects are merged recursively. |
+
+For a built-in preset, usually only `name` and `api_key` are needed. See
+[Supported models](https://github.com/pulseaiclub/phi/blob/main/doc/models.md) for
+preset defaults and provider-specific behavior.
 
 ## Environment overrides
 
@@ -75,6 +72,38 @@ guessing. Built-in presets (`deepseek-flash`, `gemini-2.5-flash`, …) fill in
 `base_url` / `context_window` / thinking defaults, so only `name` and
 `api_key` are required — see
 [Supported models](https://github.com/pulseaiclub/phi/blob/main/doc/models.md).
+
+## Sub-agents
+
+Sub-agent tools (`agent_spawn`, `agent_wait`, and related tools) are enabled by
+default. Disable them in `~/.phi/config.yaml` when they are not needed:
+
+```yaml
+agents:
+  enabled: false
+```
+
+The `agents.models` mapping is optional. It selects the configured model for each
+role; roles that are omitted inherit the parent session's model:
+
+```yaml
+agents:
+  enabled: true
+  models:
+    explore: cheap-model
+    review: strong-model
+    worker: coding-model
+```
+
+| Role | Can edit files | Use for |
+| ---- | -------------- | ------- |
+| `explore` | No | Multi-step repository exploration and structure mapping. |
+| `review` | No | Reviewing diffs and checks, then reporting findings. |
+| `worker` | Yes | Scoped implementation tasks. |
+
+The default role is `explore`. Sub-agent model settings can also be changed for
+the current session from the settings palette; those changes do not update
+`config.yaml`.
 
 ## Recommended model: DeepSeek Flash
 
