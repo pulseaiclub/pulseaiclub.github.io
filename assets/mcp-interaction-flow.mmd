@@ -1,0 +1,18 @@
+%% MCP Interaction Flow (horizontal) — from _docs/mcp.md "Interaction flow"
+flowchart LR
+    subgraph Startup["Startup — TUI / phi run"]
+        A["Start TUI / phi run"] --> B["Load ~/.phi/mcp.json<br/>+ (cwd)/.phi/mcp.json"]
+        B --> C["Build Pool<br/>(no subprocess yet)"]
+        C --> D["Executor carries the Pool<br/>(no extra tools registered)"]
+        D --> E["System prompt += MCP catalog<br/>(server names only)"]
+    end
+
+    subgraph Runtime["Runtime — on user prompt"]
+        F(["User prompt"]) --> G["ls mcp://server/tools/"]
+        G --> H["Lazy Client: spawn → initialize<br/>→ tools/list → names only"]
+        H --> I["read mcp://server/tools/tool<br/>→ compact param summary"]
+        I --> J["write mcp://... + JSON args<br/>→ Executor → PreHooks → tools/call"]
+        J --> K(["Result to model"])
+    end
+
+    E --> F

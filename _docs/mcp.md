@@ -41,19 +41,7 @@ Typical rhythm: pick a server from the prompt → `ls mcp://<server>/tools/` →
 
 ## Interaction flow
 
-```text
-Start TUI / phi run
-  → load ~/.phi/mcp.json + <cwd>/.phi/mcp.json
-  → build Pool (no subprocess yet)
-  → executor carries the Pool; no extra tools registered
-  → system prompt += MCP catalog (server names only)
-
-User prompt
-  → ls mcp://<server>/tools/
-  → lazy Client → spawn → initialize → tools/list → names only
-  → read mcp://<server>/tools/<tool> → compact param summary
-  → write mcp://… + JSON args → Executor → PreHooks → tools/call → result to model
-```
+![MCP interaction flow](/assets/img/mcp-flow.png)
 
 Human CLI and the agent share the same `internal/mcp` stack:
 
