@@ -73,5 +73,11 @@ configured.
 
 - [Configuration](/docs/configuration/) — `config.yaml`, environment overrides, workspace layout
 - [TUI](/docs/tui/) — editor features, keyboard shortcuts, commands
+- [Sessions](/docs/sessions/) — list, resume, fork, and delete persisted sessions
 - [Headless mode](/docs/headless/) — `phi run -p "…"` for one-shot agent runs
+- [Sub-agents](/docs/subagents/) — isolated explore / review / worker jobs
+- [Tools](/docs/tools/) — the built-in toolset
+- [Skills](/docs/skills/) — reusable `SKILL.md` procedures
+- [Extensions](/docs/extensions/) — native PXB binaries in Go, Rust, or TypeScript
 - [MCP](/docs/mcp/) — wire up external tools without context death
+- [Performance log](/docs/performance/) — footprint, build, and cache numbers

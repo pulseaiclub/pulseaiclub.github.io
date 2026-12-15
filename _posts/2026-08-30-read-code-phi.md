@@ -47,9 +47,10 @@ What did the agent actually change?
 It opens a full-screen Git diff review panel, where you can view working-tree changes, the staging area, and a specific commit:
 
 ```text
+/diff local
 /diff staged
-/diff HEAD
-/diff @path
+/diff last
+/diff local @path
 ```
 
 ![phi diff](/assets/img/phi-diff.png)

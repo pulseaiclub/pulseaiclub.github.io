@@ -23,9 +23,13 @@ machine-readable events go to stdout, one JSON object per line.
 | `--continue-last` | Resume the newest persisted session for this directory |
 | `--session-dir DIR` | Override the session storage directory |
 | `--tools LIST` | Enable only these comma-separated built-in tools |
+| `--model NAME` | Use a configured named model for this run |
 
 `--tools` accepts built-in names such as `read,ls,grep`. MCP and agent tools
 still append when configured; the flag only scopes the built-in toolset.
+
+Model precedence for `phi run` is `--model` > config model > `PHI_MODEL`. An
+unknown `--model` name fails before the loop starts and exits with code 3.
 
 ## Exit codes
 

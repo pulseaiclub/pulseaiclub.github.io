@@ -86,7 +86,7 @@ enabled: true          # optional, default true
 Lightweight module (no TUI deps):
 
 ```bash
-go get github.com/pulseaiclub/phi/ext/go@v0.21.0
+go get github.com/pulseaiclub/phi/ext/go@v0.26.0
 ```
 
 Slow tools (HTTP fetch, long builds, …) should set `TimeoutSec` — the host's

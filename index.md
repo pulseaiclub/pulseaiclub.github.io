@@ -128,8 +128,8 @@ description: phi is a minimal terminal coding agent harness in Go — sub-agents
       <div class="stat"><span class="stat-num">~15 MB</span><span class="stat-label">release binary</span></div>
       <div class="stat"><span class="stat-num">~21 MB</span><span class="stat-label">idle RSS per session</span></div>
       <div class="stat"><span class="stat-num">~31 ms</span><span class="stat-label">time to first frame</span></div>
-      <div class="stat"><span class="stat-num">6</span><span class="stat-label">direct module deps</span></div>
-      <div class="stat"><span class="stat-num">~22k LOC</span><span class="stat-label">Go source, 32 packages</span></div>
+      <div class="stat"><span class="stat-num">9</span><span class="stat-label">direct module deps</span></div>
+      <div class="stat"><span class="stat-num">~57k lines</span><span class="stat-label">Go source, 89 packages</span></div>
       <div class="stat"><span class="stat-num">0</span><span class="stat-label">Node / Electron / Python runtimes</span></div>
     </div>
   </div>

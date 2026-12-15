@@ -59,7 +59,7 @@ preset defaults and provider-specific behavior.
 | Variable | Overrides |
 | ---------------- | ------------------ |
 | `PHI_API_KEY`    | `models[].api_key` (default model) |
-| `PHI_MODEL`      | `models[].name` (default model) |
+| `PHI_MODEL`      | Fallback model name, used only when no model is configured |
 | `PHI_BASE_URL`   | `models[].base_url` (default model) |
 | `PHI_SKILL_PATH` | `skill_path`       |
 | `PHI_THINK_LEVEL` | `models[].think_level` (default model; `off` disables) |

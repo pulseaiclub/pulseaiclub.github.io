@@ -40,10 +40,14 @@ order: 1                  # position inside the group
 Everything else is plain Markdown (GFM). Code fences get syntax highlighting
 and a copy button automatically. `> ... {: .note }` renders a callout box.
 
-To keep docs in sync with the phi repo, edit `_docs/*.md` here and update the
-matching section of the [phi README](https://github.com/pulseaiclub/phi) if
-the change is user-facing. Screenshots in `assets/img/` are copies of
-`phi/assets/` — refresh them when the UI changes.
+This site is the documentation home. The [phi README](https://github.com/pulseaiclub/phi)
+stays short on purpose — logo, badges, install, and a link per page — so
+user-facing detail belongs in `_docs/*.md` here, not in the README. When a
+change alters behavior, update the page that covers it.
+
+Most screenshots in `assets/img/` are copies of `phi/assets/` — refresh them
+when the UI changes. The performance charts (`perf-*.png`) are the exception:
+the site is their only home, so replace them here when new numbers land.
 
 ## Writing blog posts
 
