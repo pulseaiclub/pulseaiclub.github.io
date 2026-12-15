@@ -11,12 +11,6 @@ available, the footer shows a hint like `0.2.0 available · phi update`.
 
 ![phi TUI](/assets/img/image.png)
 
-Assistant output is rendered as Markdown (CommonMark/GFM): headings, emphasis,
-strikethrough, links, blockquotes, lists, task checkboxes, and tables are
-styled with the active theme; fenced code blocks get a muted language caption
-and per-language syntax highlighting. Structural markers (`#`, backticks,
-`*`) are stripped.
-
 ## Editor
 
 - `@` — fuzzy file mention picker (type `@` and start typing a path)
